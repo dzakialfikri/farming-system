@@ -26,6 +26,7 @@ use App\Http\Controllers\ScoringCriterionController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\SupervisorPerformanceController;
 use App\Http\Controllers\TeamProductivityController;
+use App\Http\Controllers\ProductivityReportController;
 
 Route::get('/', function () {
     return redirect()->route(auth()->check() ? 'dashboard' : 'login');
@@ -99,6 +100,9 @@ Route::middleware('auth')->group(function () {
 
         Route::get('peringkat/{farmer}', [ProductivityController::class, 'detail'])->name('ranking.show');
         Route::get('performa-supervisor', [SupervisorPerformanceController::class, 'index'])->name('performance.index');
+        
+        Route::get('laporan-produktivitas', [ProductivityReportController::class, 'index'])->name('productivityreport.index');
+        Route::get('laporan-produktivitas/ekspor', [ProductivityReportController::class, 'export'])->name('productivityreport.export');
     });
 
     // Khusus Supervisor

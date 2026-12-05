@@ -15,7 +15,7 @@
         'owner' => [
             'Data Master' => ['Karyawan' => 'employees.index', 'Game' => 'games.index', 'Karakter' => 'characters.index', 'Material' => 'materials.index'],
             'Operasional' => ['Tugas dan Target' => 'tasks.index', 'Kriteria Penilaian' => 'criteria.index', 'Aturan Bonus' => 'bonusrules.index'],
-            'Monitoring' => ['Laporan Produktivitas' => null, 'Peringkat' => 'ranking.index', 'Rekomendasi Bonus' => 'recommendations.index', 'Performa Supervisor' => 'performance.index'],
+            'Monitoring' => ['Laporan Produktivitas' => 'productivityreport.index', 'Peringkat' => 'ranking.index', 'Rekomendasi Bonus' => 'recommendations.index', 'Performa Supervisor' => 'performance.index'],
             'Gold dan Informasi' => ['Laporan Penjualan Gold' => 'reports.sales', 'Pengumuman' => 'announcements.manage', 'Rate Gold' => 'rates.index'],
         ],
         'supervisor' => [
