@@ -624,3 +624,13 @@ input[type="file"] {
 .rank-3 { color: #d99a6c; border-color: #8a5a3a; }
 
 .score-cell { font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+/* Halaman lupa dan reset password */
+.auth-title { margin: 0 0 0.35rem; font-size: 1.2rem; text-align: center; color: var(--text); }
+.auth-sub { margin: 0 0 1.1rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+.auth-link { margin: 1.25rem 0 0; text-align: center; font-size: 0.9rem; }
+.auth-link a { color: var(--gold); text-decoration: none; }
+.auth-link a:hover { text-decoration: underline; }
+.auth-card .alert { margin-bottom: 1rem; }
+.auth-aside { margin: 0.6rem 0 0; text-align: right; font-size: 0.85rem; }
+.auth-aside a { color: var(--gold); text-decoration: none; }
+.auth-aside a:hover { text-decoration: underline; }

@@ -27,6 +27,7 @@ use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\SupervisorPerformanceController;
 use App\Http\Controllers\TeamProductivityController;
 use App\Http\Controllers\ProductivityReportController;
+use App\Http\Controllers\Auth\PasswordResetController;
 
 Route::get('/', function () {
     return redirect()->route(auth()->check() ? 'dashboard' : 'login');
@@ -35,6 +36,11 @@ Route::get('/', function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->name('login.attempt');
+
+    Route::get('/lupa-password', [PasswordResetController::class, 'showForgot'])->name('password.request');
+    Route::post('/lupa-password', [PasswordResetController::class, 'sendLink'])->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showReset'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 });
 
 Route::middleware('auth')->group(function () {

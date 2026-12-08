@@ -1,38 +1,46 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login | Farming System</title>
-    <link rel="stylesheet" href="{{ asset('css/midnight.css') }}">
-</head>
-<body class="auth-page">
-    <main class="auth-card">
-        <div class="brand">
-            <span class="brand-mark">&#9790;</span>
-            <h1>Farming System</h1>
-            <p>Sistem Informasi Manajemen Aktivitas Farming</p>
+@extends('layouts.auth')
+
+@section('title', 'Masuk')
+
+@section('content')
+    <div class="auth-head">
+        <span class="brand-mark big"><x-icon name="zap" :size="26" /></span>
+        <h2 class="auth-title">Selamat datang kembali</h2>
+        <p class="auth-sub">Masuk untuk mengelola aktivitas farming.</p>
+    </div>
+
+    @if (session('status'))
+        <div class="alert alert-success">{{ session('status') }}</div>
+    @endif
+
+    <form method="POST" action="{{ route('login.attempt') }}" data-loading>
+        @csrf
+
+        <label for="username">Username</label>
+        <div class="field">
+            <x-icon name="user" :size="18" />
+            <input id="username" name="username" type="text" value="{{ old('username') }}" autocomplete="username" autofocus required>
+        </div>
+        @error('username')
+            <p class="field-error">{{ $message }}</p>
+        @enderror
+
+        <label for="password">Password</label>
+        <div class="field">
+            <x-icon name="lock" :size="18" />
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="field-toggle" data-toggle-password="password" aria-label="Tampilkan atau sembunyikan password">
+                <x-icon name="eye" :size="18" />
+            </button>
         </div>
 
-        <form method="POST" action="{{ route('login.attempt') }}">
-            @csrf
+        <div class="auth-row">
+            <label class="check"><input type="checkbox" name="remember" value="1"> Ingat saya</label>
+            <a href="{{ route('password.request') }}">Lupa password?</a>
+        </div>
 
-            <label for="username">Username</label>
-            <input id="username" name="username" type="text"
-                   value="{{ old('username') }}" autofocus required>
-            @error('username')
-                <p class="field-error">{{ $message }}</p>
-            @enderror
+        <button type="submit" class="btn-gold">Masuk</button>
+    </form>
 
-            <label for="password">Password</label>
-            <input id="password" name="password" type="password" required>
-
-            <label class="check">
-                <input type="checkbox" name="remember" value="1"> Ingat saya
-            </label>
-
-            <button type="submit" class="btn-gold">Masuk</button>
-        </form>
-    </main>
-</body>
-</html>
+    <p class="auth-foot">Farming System &middot; Tugas Akhir MBKM</p>
+@endsection

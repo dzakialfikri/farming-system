@@ -1,0 +1,172 @@
+/* ===== Farming System | halaman masuk ===== */
+
+.auth-body { min-height: 100vh; overflow-x: hidden; }
+
+.rgb-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 3px; overflow: hidden; pointer-events: none; }
+.rgb-strip::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    background: linear-gradient(90deg, #8b5cf6, #22d3ee, #e879f9, #8b5cf6, #22d3ee, #e879f9, #8b5cf6);
+    box-shadow: 0 0 14px #22d3ee;
+    animation: strip 7s linear infinite;
+}
+@keyframes strip { to { transform: translateX(-50%); } }
+
+.auth-shell { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; }
+
+/* ----- Sisi kiri ----- */
+.auth-hero { position: relative; display: flex; align-items: center; overflow: hidden; padding: 3rem 4rem; }
+.hero-inner { position: relative; z-index: 2; max-width: 560px; }
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.1);
+    color: #cdbfff;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    margin: 1.1rem 0 0.8rem;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0.06em;
+    color: #fff;
+    text-shadow: 0 0 22px rgba(139, 92, 246, 0.7), 0 0 60px rgba(139, 92, 246, 0.4);
+}
+.hero-title span {
+    background: linear-gradient(90deg, var(--cyan), var(--violet) 60%, var(--magenta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.5));
+}
+.hero-sub { max-width: 46ch; margin: 0; font-size: 1.05rem; color: var(--muted); }
+
+.hero-feats { display: grid; gap: 0.75rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.hero-feats li { display: flex; align-items: center; gap: 0.8rem; color: #d8dbff; opacity: 0; transform: translateX(-14px); animation: feat-in 0.6s ease forwards; }
+.hero-feats li:nth-child(1) { animation-delay: 0.2s; }
+.hero-feats li:nth-child(2) { animation-delay: 0.4s; }
+.hero-feats li:nth-child(3) { animation-delay: 0.6s; }
+.hero-feats li:nth-child(4) { animation-delay: 0.8s; }
+.hero-feats .icon-wrap {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 10px;
+    background: rgba(34, 211, 238, 0.1);
+    color: var(--cyan);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.2);
+}
+@keyframes feat-in { to { opacity: 1; transform: none; } }
+
+.floor {
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    bottom: -6%;
+    height: 46%;
+    overflow: hidden;
+    opacity: 0.8;
+    transform: perspective(520px) rotateX(64deg);
+    transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+    mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+}
+.floor::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -52px;
+    bottom: 0;
+    background-image:
+        linear-gradient(rgba(34, 211, 238, 0.55) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.55) 1.5px, transparent 1.5px);
+    background-size: 52px 52px;
+    animation: floor-move 2.2s linear infinite;
+}
+@keyframes floor-move { to { transform: translateY(52px); } }
+
+/* ----- Sisi kanan: kartu masuk ----- */
+.auth-panel { display: grid; place-items: center; padding: 2rem 1.25rem; }
+
+.auth-card-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    overflow: hidden;
+    padding: 2px;
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(139, 92, 246, 0.22);
+    animation: card-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.auth-card-wrap::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 220%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+    background: conic-gradient(from 0deg, transparent 0 55%, var(--cyan) 70%, var(--violet) 82%, var(--magenta) 92%, transparent 100%);
+    animation: spin 5s linear infinite;
+}
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.auth-card { position: relative; z-index: 1; padding: 2.1rem 2rem 1.8rem; border-radius: 20px; background: linear-gradient(180deg, #11132f, #0b0d25); }
+
+.auth-head { margin-bottom: 1.2rem; text-align: center; }
+.brand-mark.big { width: 54px; height: 54px; margin: 0 auto 0.8rem; border-radius: 16px; }
+.auth-title { margin: 0 0 0.25rem; font-size: 1.6rem; font-weight: 700; text-align: center; color: #fff; }
+.auth-sub { margin: 0 0 1.1rem; font-size: 0.92rem; text-align: center; color: var(--muted); }
+.auth-head .auth-sub { margin-bottom: 0; }
+
+.field { position: relative; display: flex; align-items: center; }
+.field > .icon { position: absolute; left: 0.9rem; color: var(--muted); pointer-events: none; transition: color 0.2s ease; }
+.field input { padding-left: 2.7rem; padding-right: 2.7rem; }
+.field:focus-within > .icon { color: var(--cyan); }
+.field-toggle { position: absolute; right: 0.45rem; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.field-toggle:hover, .field-toggle.on { color: var(--cyan); }
+
+.auth-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.auth-row .check { margin: 0; }
+.auth-row a, .auth-aside a, .auth-link a { color: var(--cyan); font-size: 0.88rem; text-decoration: none; }
+.auth-row a:hover, .auth-aside a:hover, .auth-link a:hover { text-decoration: underline; }
+.auth-link { margin: 1.25rem 0 0; text-align: center; }
+.auth-aside { margin: 0.6rem 0 0; text-align: right; }
+.auth-foot { margin: 1.4rem 0 0; text-align: center; font-size: 0.78rem; color: var(--muted); }
+.auth-card .alert { margin-bottom: 1rem; }
+
+/* ----- Mode hemat ----- */
+html[data-fx="lite"] .rgb-strip::before,
+html[data-fx="lite"] .floor::before,
+html[data-fx="lite"] .auth-card-wrap::before,
+html[data-fx="lite"] .auth-card-wrap { animation: none; }
+html[data-fx="lite"] .hero-feats li { opacity: 1; transform: none; animation: none; }
+
+/* ----- HP ----- */
+@media (max-width: 899px) {
+    .auth-shell { grid-template-columns: 1fr; }
+    .auth-hero { justify-content: center; padding: 2rem 1.5rem 0; text-align: center; }
+    .hero-title { font-size: 2.6rem; }
+    .hero-sub { margin: 0 auto; }
+    .hero-feats, .floor { display: none; }
+    .auth-panel { padding-top: 1.25rem; }
+    .auth-card { padding: 1.8rem 1.4rem 1.5rem; }
+}
