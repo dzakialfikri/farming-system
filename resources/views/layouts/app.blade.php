@@ -21,6 +21,9 @@
     <link rel="stylesheet" href="{{ asset('css/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/components.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/polish.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <script src="{{ asset('js/polish.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
 </head>
 <body>

@@ -18,6 +18,7 @@
 
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <script src="{{ asset('js/auth.js') }}" defer></script>
 </head>
 <body class="auth-body">

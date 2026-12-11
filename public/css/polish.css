@@ -1,0 +1,115 @@
+/* ===== Farming System | polish ===== */
+
+/* ----- Fokus keyboard yang jelas ----- */
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+
+/* ----- Judul halaman dengan garis cahaya ----- */
+.page-head > div:first-child { position: relative; padding-left: 1rem; }
+.page-head > div:first-child::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    bottom: 0.4rem;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(var(--violet), var(--cyan));
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+}
+
+.nav-link:active { transform: scale(0.98); }
+
+/* ----- Tampilan kosong ----- */
+.empty::before {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 0.7rem;
+    border: 1px dashed rgba(139, 92, 246, 0.55);
+    border-radius: 16px;
+    background: rgba(139, 92, 246, 0.08) center / 24px no-repeat
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E");
+}
+
+/* ----- Kolom yang salah ----- */
+.form-card input:has(+ .field-error),
+.form-card select:has(+ .field-error),
+.form-card textarea:has(+ .field-error),
+.form-card .field:has(+ .field-error) input {
+    border-color: rgba(255, 93, 122, 0.75);
+    box-shadow: 0 0 0 3px rgba(255, 93, 122, 0.12);
+}
+
+/* ----- Bayangan geser pada tabel ----- */
+.table-wrap {
+    background:
+        linear-gradient(90deg, #12142f 30%, rgba(18, 20, 47, 0)) left center / 28px 100% no-repeat local,
+        linear-gradient(270deg, #12142f 30%, rgba(18, 20, 47, 0)) right center / 28px 100% no-repeat local,
+        linear-gradient(90deg, rgba(34, 211, 238, 0.35), rgba(34, 211, 238, 0)) left center / 14px 100% no-repeat scroll,
+        linear-gradient(270deg, rgba(34, 211, 238, 0.35), rgba(34, 211, 238, 0)) right center / 14px 100% no-repeat scroll,
+        var(--surface);
+}
+
+/* ----- Garis kemajuan saat pindah halaman ----- */
+.nav-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    height: 3px;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--violet), var(--cyan), var(--magenta));
+    box-shadow: 0 0 12px var(--cyan);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+body.navigating .nav-progress { opacity: 1; transform: scaleX(0.88); transition: transform 8s cubic-bezier(0.1, 0.6, 0.1, 1), opacity 0.15s; }
+body.navigating .content { opacity: 0.7; transition: opacity 0.2s ease; }
+
+/* ----- Muncul bertahap saat digulir ----- */
+html.reveal-ready .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+html.reveal-ready .reveal.in { opacity: 1; transform: none; }
+html[data-fx="lite"] .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* ----- Baris tabel masuk berurutan ----- */
+@keyframes row-in { from { opacity: 0; transform: translateX(-10px); } }
+html[data-fx="full"] .table tbody tr { animation: row-in 0.45s ease both; }
+.table tbody tr:nth-child(1) { animation-delay: 0.04s; }
+.table tbody tr:nth-child(2) { animation-delay: 0.08s; }
+.table tbody tr:nth-child(3) { animation-delay: 0.12s; }
+.table tbody tr:nth-child(4) { animation-delay: 0.16s; }
+.table tbody tr:nth-child(5) { animation-delay: 0.2s; }
+.table tbody tr:nth-child(6) { animation-delay: 0.24s; }
+.table tbody tr:nth-child(7) { animation-delay: 0.28s; }
+.table tbody tr:nth-child(8) { animation-delay: 0.32s; }
+.table tbody tr:nth-child(9) { animation-delay: 0.36s; }
+.table tbody tr:nth-child(10) { animation-delay: 0.4s; }
+.table tbody tr:nth-child(n + 11) { animation-delay: 0.44s; }
+
+/* ----- Penyesuaian HP ----- */
+@media (max-width: 640px) {
+    .greeting { font-size: 1.5rem; }
+    .btn-inline { min-height: 42px; }
+
+    .page-head { flex-direction: column; align-items: stretch; }
+    .page-head .btn-inline, .page-head .row-actions .btn-inline { width: 100%; }
+    .page-head .row-actions { width: 100%; }
+
+    .search-form, .search-form.wide, .search-form.xwide { max-width: none; flex-wrap: wrap; }
+    .search-form select, .search-form input, .search-form.xwide input[type="date"] { flex: 1 1 100%; width: 100%; min-width: 0; }
+
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { padding: 1rem; }
+    .card-value { font-size: 1.7rem; }
+    .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .form-card { padding: 1.1rem; }
+    .form-actions .btn-inline { flex: 1; }
+    .detail-list { grid-template-columns: 110px 1fr; }
+    .table th, .table td { padding: 0.65rem 0.7rem; }
+    .farmer-hero { padding: 1.1rem; gap: 1.1rem; justify-content: center; }
+}
